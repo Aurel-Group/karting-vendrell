@@ -189,7 +189,7 @@ html.go .pie{opacity:1;transform:none}
 .pil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
 .pi{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd}
 .pi img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s,transform .6s}
-.pi:hover img{filter:none;transform:scale(1.04)}
+@media (hover:hover){.pi:hover img{filter:none;transform:scale(1.04)}}.pi.on img{filter:none;transform:scale(1.04)}.pi{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pi figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 12px;background:linear-gradient(#0c0d1200,#0c0d12c7);color:#fff;font-weight:900;font-size:clamp(.8rem,1.15vw,1.05rem);text-transform:uppercase;line-height:1.15}
 @media (max-width:760px){.pil{grid-template-columns:1fr 1fr}.pi:last-child{grid-column:1/-1;aspect-ratio:3/2}}
 .cit{max-width:1050px;margin:clamp(34px,4.5vw,64px) 0 0;padding-left:clamp(16px,2vw,28px);border-left:4px solid var(--rojo);font-size:clamp(1.15rem,2.1vw,1.85rem);line-height:1.35}
@@ -462,4 +462,5 @@ if(quieto||emb||!('IntersectionObserver' in window))rv.forEach(function(e){e.cla
 else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
 })();
 </script>
+<script>(function(){var f=document.querySelectorAll('.pi');[].forEach.call(f,function(p){p.addEventListener('click',function(){var o=p.classList.contains('on');[].forEach.call(f,function(q){q.classList.remove('on')});if(!o)p.classList.add('on')})})})();</script>
 </body></html>

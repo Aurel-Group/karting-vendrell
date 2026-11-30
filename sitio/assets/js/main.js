@@ -97,3 +97,6 @@
  var year = $('year');
  if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* Grandes pilotos: en móvil, al tocar la foto se pone en color. */
+(function(){var f=document.querySelectorAll('.pi');[].forEach.call(f,function(p){p.addEventListener('click',function(){var o=p.classList.contains('on');[].forEach.call(f,function(q){q.classList.remove('on')});if(!o)p.classList.add('on')})})})();
