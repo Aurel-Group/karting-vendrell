@@ -59,7 +59,7 @@
  /* Plano vectorial: al pulsar una curva la cámara se acerca; otra vez (o «Ver todo») vuelve al circuito entero. */
  var cam = $('cam');
  if (cam) {
-  fetch('/assets/img/plano.svg').then(function (r) { return r.text(); }).then(function (t) {
+  fetch('/karting-vendrell/sitio/assets/img/plano.svg').then(function (r) { return r.text(); }).then(function (t) {
    var d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement, v = $('vec');
    [].slice.call(d.childNodes).forEach(function (n) { v.appendChild(document.importNode(n, true)); });
    $('ras').remove();
