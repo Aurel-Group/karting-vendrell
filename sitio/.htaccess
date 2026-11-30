@@ -1,0 +1,196 @@
+# =============================================================================
+# Karting Vendrell — reglas de Apache para la raiz publica (dist/)
+#
+# Sustituye al .htaccess de WordPress: aquel mandaba todo a index.php y aqui haria
+# que las paginas .html devolvieran 404.
+#
+#   1. Canonicaliza el dominio (https, sin www).
+#   2. Redirige con 301 las URLs del WordPress viejo (es, en, fr) a su equivalente.
+#      La tienda (WooCommerce) NO se redirige aqui: se va a su subdominio con el
+#      bloque TIENDA de mas abajo, que se activa el dia del cambio.
+#   3. Quita del indice las paginas de spam que metieron en el WordPress (410).
+#   4. Cierra el acceso a lo que no debe servirse y pone cache a los estaticos.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. CANONICO: https y sin www
+# -----------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Detras del nginx de Plesk, Apache puede no ver la conexion como segura: por eso
+  # se mira tambien la cabecera del proxy. Sin esa segunda condicion, bucle de
+  # redirecciones.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  # Let's Encrypt valida por HTTP: si se redirige, la renovacion del certificado falla.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://kartingvendrell.com%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^www\.kartingvendrell\.com$ [NC]
+  RewriteRule ^ https://kartingvendrell.com%{REQUEST_URI} [L,R=301]
+
+  # La portada respondia igual en / y en /index.html. Se mira THE_REQUEST, la
+  # peticion literal, y no la ruta resuelta: con la ruta, el index.html que sirve
+  # DirectoryIndex por dentro volveria a entrar aqui y se quedaria en bucle.
+  RewriteCond %{THE_REQUEST} \s/+((en|fr)/)?index\.html[\s?] [NC]
+  RewriteRule ^((en|fr)/)?index\.html$ /$1 [L,R=301]
+
+  # ---------------------------------------------------------------------------
+  # TIENDA: activar el dia que esta web ocupe la raiz y el WordPress pase a
+  # tienda.kartingvendrell.com (ver README — La tienda). Lleva cada URL de la
+  # tienda, carrito y cuenta, en cualquier idioma, a la misma ruta del subdominio.
+  # ---------------------------------------------------------------------------
+  # RewriteRule ^((en|fr)/)?(tienda|boutique|categoria-producto|carrito|cart|panier|finalizar-compra|checkout|mi-cuenta|my-account|mon-compte|wc-api)(/.*)?$ https://tienda.kartingvendrell.com/$0 [L,R=301,NE]
+</IfModule>
+
+DirectoryIndex index.html
+
+# -----------------------------------------------------------------------------
+# 2. REDIRECCIONES DEL WORDPRESS VIEJO
+#
+# RedirectMatch y no Redirect: Redirect trata la ruta como prefijo y generaria
+# destinos rotos. El patron lleva ^...$ y admite la barra final opcional.
+# Las paginas viejas se agruparon en menos paginas nuevas: cada una cae en su
+# seccion (ancla).
+# -----------------------------------------------------------------------------
+
+# ---- Espanol ----
+RedirectMatch 301 ^/bienvenido/?$                                  /
+RedirectMatch 301 ^/karting-comarruga/?$                           /
+RedirectMatch 301 ^/alquiler-de-karts/?$                           /alquiler-de-karts.html
+RedirectMatch 301 ^/lista-de-precios/?$                            /alquiler-de-karts.html#precios
+RedirectMatch 301 ^/carreras-alquiler/?$                           /alquiler-de-karts.html#carreras
+RedirectMatch 301 ^/alquiler-de-karts-para-grupos/?$               /karts-para-grupos.html
+RedirectMatch 301 ^/contratacion-grupos/?$                         /karts-para-grupos.html
+RedirectMatch 301 ^/alquiler-de-karts-para-grupos/gran-premio-de-karts/?$ /karts-para-grupos.html#gran-premio
+RedirectMatch 301 ^/alquiler-de-karts-para-grupos/carreras-kart-resistencia-grupos/?$ /karts-para-grupos.html#resistencia
+RedirectMatch 301 ^/alquiler-de-karts-para-grupos/6-horas-resistencia/?$ /karts-para-grupos.html#6-horas
+RedirectMatch 301 ^/alquiler-de-karts-para-grupos/copa-de-campeones/?$ /el-club.html#copa
+RedirectMatch 301 ^/packs-karting-paintball/?$                     /karts-para-grupos.html#packs
+RedirectMatch 301 ^/fiestas-de-cumpleanos/?$                       /karts-para-grupos.html#cumpleanos
+RedirectMatch 301 ^/teambuilding-karting-barcelona/?$              /karts-para-grupos.html#teambuilding
+RedirectMatch 301 ^/24-horas/?$                                    /karts-para-grupos.html#resistencia
+RedirectMatch 301 ^/laser-tag-(barcelona|tarragona)/?$             /laser-tag.html
+RedirectMatch 301 ^/paintball/?$                                   /laser-tag.html
+RedirectMatch 301 ^/instalaciones/?$                               /instalaciones.html
+RedirectMatch 301 ^/instalaciones/circuito-karts-competicion/?$    /instalaciones.html#circuito
+RedirectMatch 301 ^/instalaciones/circuito-karts-infantil/?$       /instalaciones.html#infantil
+RedirectMatch 301 ^/instalaciones/espacios-catering-bar/?$         /instalaciones.html#catering
+RedirectMatch 301 ^/instalaciones/karting-con-padocks/?$           /instalaciones.html#paddocks
+RedirectMatch 301 ^/karting/?$                                     /el-club.html
+RedirectMatch 301 ^/karting/historia-karting/?$                    /el-club.html#historia
+RedirectMatch 301 ^/karting/(objetivo-y-mision-del-karting|memoria-actividad)/?$ /el-club.html
+RedirectMatch 301 ^/escuela-de-pilotos/?$                          /el-club.html#escuela
+RedirectMatch 301 ^/abonados/?$                                    /el-club.html#abonados
+RedirectMatch 301 ^/contacta-con-karting/?$                        /contacto.html
+RedirectMatch 301 ^/aviso-legal/?$                                 /aviso-legal.html
+RedirectMatch 301 ^/(avisos-y-condiciones__trashed/)?politica-de-privacidad/?$ /aviso-legal.html#privacidad
+RedirectMatch 301 ^/(avisos-y-condiciones__trashed/)?uso-de-cookies/?$ /aviso-legal.html#cookies
+RedirectMatch 301 ^/condigiones-generales/?$                       /aviso-legal.html#condiciones
+
+# ---- English ----
+RedirectMatch 301 ^/en/kart-rental/?$                              /en/kart-rental.html
+RedirectMatch 301 ^/en/price-list/?$                               /en/kart-rental.html#prices
+RedirectMatch 301 ^/en/kart-rental-racing/?$                       /en/kart-rental.html#races
+RedirectMatch 301 ^/en/kart-rental-for-groups/?$                   /en/karts-for-groups.html
+RedirectMatch 301 ^/en/kart-rental-for-groups/grand-prix-kart/?$   /en/karts-for-groups.html#grand-prix
+RedirectMatch 301 ^/en/kart-rental-for-groups/endurance-races-groups/?$ /en/karts-for-groups.html#endurance
+RedirectMatch 301 ^/en/kart-rental-for-groups/6-hour-endurance/?$  /en/karts-for-groups.html#6-hours
+RedirectMatch 301 ^/en/kart-rental-for-groups/champions-league/?$  /en/the-club.html#cup
+RedirectMatch 301 ^/en/karting-paintball-packs/?$                  /en/karts-for-groups.html#packs
+RedirectMatch 301 ^/en/birthday-parties/?$                         /en/karts-for-groups.html#birthdays
+RedirectMatch 301 ^/en/24-hours/?$                                 /en/karts-for-groups.html#endurance
+RedirectMatch 301 ^/en/paintball-vendrell/?$                       /en/laser-tag.html
+RedirectMatch 301 ^/en/facilities/?$                               /en/facilities.html
+RedirectMatch 301 ^/en/facilities/circuit-karts-competition/?$     /en/facilities.html#circuit
+RedirectMatch 301 ^/en/facilities/childrens-kart-circuit/?$        /en/facilities.html#kids
+RedirectMatch 301 ^/en/facilities/catering-and-bar-spaces/?$       /en/facilities.html#catering
+RedirectMatch 301 ^/en/facilities/karting-with-paddocks/?$         /en/facilities.html#paddocks
+RedirectMatch 301 ^/en/karting(/.*)?$                              /en/the-club.html
+RedirectMatch 301 ^/en/pilot-school/?$                             /en/the-club.html#school
+RedirectMatch 301 ^/en/subscribers/?$                              /en/the-club.html#members
+RedirectMatch 301 ^/en/contact/?$                                  /en/contact.html
+RedirectMatch 301 ^/en/blog/?$                                     /en/
+
+# ---- Francais ----
+RedirectMatch 301 ^/fr/location-de-kart/?$                         /fr/location-de-karts.html
+RedirectMatch 301 ^/fr/tarif/?$                                    /fr/location-de-karts.html#tarifs
+RedirectMatch 301 ^/fr/course-de-location-de-kart/?$               /fr/location-de-karts.html#courses
+RedirectMatch 301 ^/fr/location-de-kart-pour-les-groupes/?$        /fr/karts-pour-groupes.html
+RedirectMatch 301 ^/fr/location-de-kart-pour-les-groupes/grand-prix-kart/?$ /fr/karts-pour-groupes.html#grand-prix
+RedirectMatch 301 ^/fr/location-de-kart-pour-les-groupes/courses-dendurance-groupes/?$ /fr/karts-pour-groupes.html#endurance
+RedirectMatch 301 ^/fr/location-de-kart-pour-les-groupes/6-heures-dautonomie/?$ /fr/karts-pour-groupes.html#6-heures
+RedirectMatch 301 ^/fr/location-de-kart-pour-les-groupes/ligue-des-champions/?$ /fr/le-club.html#coupe
+RedirectMatch 301 ^/fr/packs-karting-paintball/?$                  /fr/karts-pour-groupes.html#packs
+RedirectMatch 301 ^/fr/fetes-danniversaire/?$                      /fr/karts-pour-groupes.html#anniversaires
+RedirectMatch 301 ^/fr/24-heures/?$                                /fr/karts-pour-groupes.html#endurance
+RedirectMatch 301 ^/fr/paintball-vendrell/?$                       /fr/laser-tag.html
+RedirectMatch 301 ^/fr/installations/?$                            /fr/installations.html
+RedirectMatch 301 ^/fr/installations/competition-circuit-karts/?$  /fr/installations.html#circuit
+RedirectMatch 301 ^/fr/installations/circuit-de-kart-pour-enfants/?$ /fr/installations.html#enfants
+RedirectMatch 301 ^/fr/installations/espaces-restauration-et-bar/?$ /fr/installations.html#restauration
+RedirectMatch 301 ^/fr/installations/karting-avec-paddocks/?$      /fr/installations.html#paddocks
+RedirectMatch 301 ^/fr/karting(/.*)?$                              /fr/le-club.html
+RedirectMatch 301 ^/fr/ecole-pilote/?$                             /fr/le-club.html#ecole
+RedirectMatch 301 ^/fr/les-abonnes/?$                              /fr/le-club.html#abonnes
+RedirectMatch 301 ^/fr/contact/?$                                  /fr/contact.html
+RedirectMatch 301 ^/fr/blog/?$                                     /fr/
+
+# ---- Restos de WordPress ----
+RedirectMatch 301 ^/(wp-sitemap.*|sitemap_index|(post|page|product|product_cat)-sitemap)\.xml$ /sitemap.xml
+RedirectMatch 301 ^/((en|fr)/)?(feed|comments/feed)/?$             /
+RedirectMatch 410 ^/(wp-json|wp-admin|wp-includes|wp-content)(/.*)?$
+RedirectMatch 410 ^/(wp-login\.php|xmlrpc\.php)$
+
+# -----------------------------------------------------------------------------
+# 3. SPAM: entradas de casinos que metieron en el WordPress comprometido.
+# 410 y no 404: le dice a Google que se han ido para siempre y las saca antes.
+# -----------------------------------------------------------------------------
+RedirectMatch 410 ^/(brand-integrity-builds-lasting-trust-in-online-casino-worlds|casino-live-come-palco-di-emozioni-reali-e-strategia|psykologi-og-ansvar-balanserer-spenningen-i-nettpoker|verantwoord-spelen-en-de-psychologie-van-risicobeheersing|85846824-84859-8485952)/?$
+RedirectMatch 410 ^/%cf%80%ce%b1%ce%af%ce%b6
+
+# -----------------------------------------------------------------------------
+# 4. ACCESO Y CACHE
+# -----------------------------------------------------------------------------
+
+Options -Indexes
+
+# La configuracion del correo va FUERA de la carpeta publica. Esto es solo el
+# seguro por si acaba dentro: mejor un 403 que servir la contrasena.
+<FilesMatch "^mail-config.*\.php$">
+  Require all denied
+</FilesMatch>
+
+# Fuentes del proyecto que no deberian subirse, por si se suben.
+<FilesMatch "^(build\.py|guardia\.py|imagen\.py|README\.md|AGENTS\.md|CLAUDE\.md|\.gitignore|.*\.example\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(src|originales|docs|\.git)(/.*)?$
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png  "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  # CSS y JS llevan ?v= puesto por build.py, asi que tambien.
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  # El HTML no: es lo que trae los ?v= nuevos cuando algo cambia.
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# El guardia va sobre mod_filter, que es quien aporta AddOutputFilterByType.
+# Con <IfModule mod_deflate.c> el servidor da 500 si mod_filter no esta.
+<IfModule mod_filter.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json
+</IfModule>
+
+AddDefaultCharset UTF-8
