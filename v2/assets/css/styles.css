@@ -562,3 +562,5 @@ html.lk .wa{display:none}
 .vip__g img{filter:none}
 .vip__q{padding-top:4px}
 }
+/* Kart en la curva: en móvil se encuadra a la derecha, donde está el piloto */
+@media (max-width:860px){.sl img.kd{object-position:82% 50%}}
