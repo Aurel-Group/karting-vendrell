@@ -556,7 +556,9 @@ html.lk .wa{display:none}
 .vip__q p{margin:0;font-size:clamp(1.25rem,2.2vw,1.9rem);line-height:1.35;font-weight:700}
 .vip__q footer{margin-top:14px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
 @media (max-width:860px){
-.vip__g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad,20px)*-1);padding-inline:var(--pad,20px);scrollbar-width:none}
+.vip__g,.vip__ev{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}
+.vip__ev::-webkit-scrollbar{display:none}
+.vip__ev li{flex:0 0 80%;scroll-snap-align:start}
 .vip__g::-webkit-scrollbar{display:none}
 .vip__g li{flex:0 0 62%;scroll-snap-align:start}
 .vip__g img{filter:none}
@@ -564,3 +566,15 @@ html.lk .wa{display:none}
 }
 /* Kart en la curva: en móvil se encuadra a la derecha, donde está el piloto */
 @media (max-width:860px){.sl img.kd{object-position:82% 50%}}
+/* Nos han visitado: subtítulos y eventos */
+.vip__sub{margin:clamp(36px,4.5vw,64px) 0 0;padding-bottom:12px;border-bottom:1px solid #0c0d1222;font-weight:900;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.vip__sub+.vip__g,.vip__sub+.vip__ev{margin-top:clamp(18px,2vw,28px)}
+.vip__ev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.vip__ev li{display:grid;align-content:start;gap:4px;background:#fff}
+.vip__ev figure{margin:0;overflow:hidden}
+.vip__ev img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .6s}
+.vip__ev li:hover img{transform:scale(1.04)}
+.vip__ev i{margin:16px 18px 0;justify-self:start;padding:3px 8px;background:var(--rojo);color:#fff;font-style:normal;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.vip__ev b{margin:6px 18px 0;font-weight:900;font-size:1.1rem;text-transform:uppercase}
+.vip__ev span{margin:0 18px 20px;font-size:.92rem;line-height:1.45;opacity:.7}
+@media (max-width:860px){.vip__ev{display:flex}.vip__ev li{flex:0 0 80%}}
