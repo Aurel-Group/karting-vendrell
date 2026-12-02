@@ -578,3 +578,5 @@ html.lk .wa{display:none}
 .vip__ev b{margin:6px 18px 0;font-weight:900;font-size:1.1rem;text-transform:uppercase}
 .vip__ev span{margin:0 18px 20px;font-size:.92rem;line-height:1.45;opacity:.7}
 @media (max-width:860px){.vip__ev{display:flex}.vip__ev li{flex:0 0 80%}}
+/* Pilotos: 6 tarjetas (con los Márquez); eventos: 2 */
+@media (min-width:861px){.vip__g{grid-template-columns:repeat(6,minmax(0,1fr))}.vip__ev{grid-template-columns:repeat(2,minmax(0,1fr))}.vip__ev img{aspect-ratio:16/9}}
