@@ -31,7 +31,7 @@
 <link rel="preload" href="/karting-vendrell/v2/assets/fonts/titillium-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Las animaciones de entrada solo se arman si hay JS; si main.js no llega a cargar, se desarman. -->
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.KV)document.documentElement.className=''},4000)</script>
-<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796316416">
+<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796486296">
 
 <script type="application/ld+json">
 {
@@ -106,11 +106,13 @@
   <a class="hdr__logo" href="/karting-vendrell/v2/en/" aria-label="Karting Vendrell, Home"><img src="/karting-vendrell/v2/assets/img/logo-karting-vendrell-escudo.webp" width="240" height="320" alt="Karting Vendrell"></a>
   <button id="bur" aria-label="Open menu" data-a="Open menu" data-c="Close menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a>
-    <a href="/karting-vendrell/v2/en/karts-for-groups.html" class="is-active" aria-current="page">Groups</a>
-    <a href="/karting-vendrell/v2/en/paintball.html">Paintball</a>
-    <a href="/karting-vendrell/v2/en/facilities.html">Facilities</a>
-    <a href="/karting-vendrell/v2/en/contact.html">Contact</a>
+    <div class="nv"><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Kart rental"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/kart-rental.html#karts">Our karts</a><a href="/karting-vendrell/v2/en/kart-rental.html#prices">Prices</a><a href="/karting-vendrell/v2/en/kart-rental.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices" class="is-active" aria-current="page">Groups</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Groups"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Prices</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#teambuilding">Team Building</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#endurance">Endurance race</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#grand-prix">Grand Prix</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#packs">Karting + Paintball packs</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/events.html">Events</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Events"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/events.html#calendar">2027 Calendar</a><a href="/karting-vendrell/v2/en/events.html#sprint">SWS Sprint</a><a href="/karting-vendrell/v2/en/events.html#endurance">SWS Endurance</a><a href="/karting-vendrell/v2/en/events.html#highlights">The big ones</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Paintball"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/paintball.html#booking">Book a field</a><a href="/karting-vendrell/v2/en/paintball.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Facilities"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/facilities.html#circuit">Circuit</a><a href="/karting-vendrell/v2/en/facilities.html#kids">Kids’ track</a><a href="/karting-vendrell/v2/en/facilities.html#catering">Bar, restaurant & BBQ</a><a href="/karting-vendrell/v2/en/facilities.html#paddocks">Paddocks & pits</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Sportkart"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/sportkart.html#products">What you can buy</a><a href="/karting-vendrell/v2/en/sportkart.html#brands">Brands</a><a href="/karting-vendrell/v2/en/sportkart.html#shop">The shop</a><a href="https://sportkart.es/" target="_blank" rel="noopener">sportkart.es ↗</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/contact.html">Contact</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Contact"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/contact.html#form">Contact form</a><a href="/karting-vendrell/v2/en/contact.html#address">Address & hours</a><a href="/karting-vendrell/v2/en/contact.html#directions">How to get here</a></div></div>
     <span class="langs" role="group" aria-label="Language"><a href="/karting-vendrell/v2/karts-para-grupos.html" lang="es" hreflang="es">ES</a><a href="/karting-vendrell/v2/en/karts-for-groups.html" lang="en" hreflang="en" aria-current="true">EN</a></span>
     <a class="bt" href="https://kartingvendrell.com/tienda/">Book <i>→</i></a>
     <a class="bt o2" href="/karting-vendrell/v2/en/contact.html">Contact</a>
@@ -126,18 +128,27 @@
     <h1>Kart Rental for Groups</h1>
     <p class="lead">One of the best circuits in Europe offers you a wide range of options to enjoy karting with your friends or work colleagues.</p>
     <div class="btns">
-      <a class="btn btn--primary btn--lg" href="#options">See options</a>
+      <a class="btn btn--primary btn--lg" href="#prices">See prices</a>
       <a class="btn btn--ghost btn--lg" href="/karting-vendrell/v2/en/contact.html">Contact</a>
     </div>
   </div>
 </section>
+
+<section class="sec g" id="prices"><div class="w">
+  <header class="cab rv"><div><p class="et">Group rates</p><h2 class="wd">Prices</h2></div><p>Pick a format and book online.</p></header>
+  <div class="tg rv">
+    <div class="tg__c"><div class="tg__hd"><h3 class="wd">Grand Prix</h3><span>per driver</span></div><div class="tg__l"><a href="https://kartingvendrell.com/en/tienda/mini-grand-prix/"><span>Mini Grand Prix</span><b>€35</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/grand-prix/"><span>Grand Prix</span><b>€50</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/super-grand-prix/"><span>Super Grand Prix</span><b>€65</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/32073/"><span>GTMax 125 Grand Prix</span><b>€85</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/super-grand-prix-gt-max-125/"><span>Super Grand Prix GTMax 125</span><b>€110</b><i>Book →</i></a></div><a class="tg__mas" href="#grand-prix">See details ↓</a></div>
+    <div class="tg__c"><div class="tg__hd"><h3 class="wd">Endurance race</h3><span>per team</span></div><div class="tg__l"><a href="https://kartingvendrell.com/en/tienda/1-hour-race/"><span>1 hour race</span><b>€210</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/1-5-hour-race/"><span>1.5 Hour Race</span><b>€235</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/2-hour-race/"><span>2 hour race</span><b>€290</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/3-hour-race/"><span>3 hour race</span><b>€325</b><i>Book →</i></a></div><a class="tg__mas" href="#endurance">See details ↓</a></div>
+    <div class="tg__c"><div class="tg__hd"><h3 class="wd">Karting + Paintball packs</h3><span>per person</span></div><div class="tg__l"><a href="https://kartingvendrell.com/en/tienda/basic-karting-and-paintball-pack/"><span>Basic Karting and Paintball Pack</span><b>€55</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/karting-mini-grand-prix-and-paintball-pack/"><span>Karting Mini Grand Prix and Paintball Pack</span><b>€60</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/karting-grand-prix-and-paintball-pack/"><span>Karting Grand Prix and Paintball Pack</span><b>€70</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/karting-super-grand-prix-and-paintball-pack/"><span>Karting Super Grand Prix and Paintball Pack</span><b>€85</b><i>Book →</i></a><a href="https://kartingvendrell.com/en/tienda/birthday-party-pack-karting-and-paintball/"><span>Birthday Party Pack (Karting and Paintball)</span><b>€40</b><i>Book →</i></a></div><a class="tg__mas" href="#packs">See details ↓</a></div>
+  </div>
+  <p class="tg__tb rv">Team building for your company? <a href="#teambuilding">We’ll prepare a tailored quote →</a></p>
+</div></section>
 
 <section class="section" id="options">
   <header class="shead">
     <p class="eyebrow">Group karting</p>
     <h2>Enjoy group karting in Barcelona</h2>
     <p class="lead">If you are looking for an experience of pure adrenaline and competition with friends, work colleagues or family, Karting Club Vendrell is the ideal place. With more than 50 years of experience in the world of karting, we offer events designed for groups, where every driver can enjoy the speed, the strategy and the thrill of a real race, adapted to their level of experience.</p>
-    <p>From Grands Prix and Endurance Races to combined packs such as Karting &amp; Paintball or birthday celebrations, we have options for all kinds of groups. Our top-level facilities in Catalonia, venue of prestigious competitions such as the Champions Cup, guarantee an unforgettable experience.</p>
   </header>
 
   <div class="cards">
@@ -145,35 +156,35 @@
       <img class="card__img" src="/karting-vendrell/v2/assets/img/salida-gp.webp" alt="Drivers at the start of a kart Grand Prix" width="1800" height="1200" loading="lazy">
       <div class="card__body">
         <h3><a class="card__link" href="#grand-prix">Kart Grand Prix</a></h3>
-        <p>The kart Grand Prix is the perfect option for groups, with no limit on participants and with prior practice in all its versions. In the Super Grand Prix format, the competition includes 21 laps of the circuit: 7 practice, 7 timed and 7 race laps, guaranteeing a complete experience of speed and competition.</p>
+        <p>The kart Grand Prix is the perfect option for groups, with no limit on participants and with prior practice in all its versions.</p>
       </div>
     </article>
     <article class="card">
       <img class="card__img" src="/karting-vendrell/v2/assets/img/lasertag-camion.webp" alt="Group on the Laser Tag field next to the military truck" width="600" height="450" loading="lazy">
       <div class="card__body">
         <h3><a class="card__link" href="#packs">Karting &amp; Paintball Pack</a></h3>
-        <p>Our Karting &amp; Paintball packs are ideal for company events, stag and hen parties, birthdays or get-togethers with friends, offering a day full of adrenaline and fun. You can also customise the experience with catering options, such as a menu in our bar-restaurant, a barbecue next to the paintball fields or a calçotada in season. You decide how to enjoy it!</p>
+        <p>Our Karting &amp; Paintball packs are ideal for company events, stag and hen parties, birthdays or get-togethers with friends, offering a day full of adrenaline and fun.</p>
       </div>
     </article>
     <article class="card">
       <img class="card__img" src="/karting-vendrell/v2/assets/img/pista-infantil.webp" alt="Karting Vendrell kids’ track" width="1500" height="630" loading="lazy">
       <div class="card__body">
         <h3><a class="card__link" href="#birthdays">Karts for birthday party groups</a></h3>
-        <p>Celebrate an unforgettable birthday at Karting Vendrell, with packs designed for children and teenagers up to 15 years old. We offer races in karts adapted to each age, combined with snack options and extra activities such as Laser Tag. All in a safe environment supervised by expert instructors, to guarantee fun and adrenaline without worries.</p>
+        <p>Celebrate an unforgettable birthday at Karting Vendrell, with packs designed for children and teenagers up to 15 years old.</p>
       </div>
     </article>
     <article class="card">
       <img class="card__img" src="/karting-vendrell/v2/assets/img/resistencia-salida.webp" alt="Karts in an endurance race" width="1920" height="1280" loading="lazy">
       <div class="card__body">
         <h3><a class="card__link" href="#endurance">Endurance Race</a></h3>
-        <p>The Kart Endurance Race is a team competition perfect for corporate events or large groups, with paddock, VIP room and electronic timing. It includes catering, public address and awards ceremony options for a complete experience.</p>
+        <p>The Kart Endurance Race is a team competition perfect for corporate events or large groups, with paddock, VIP room and electronic timing.</p>
       </div>
     </article>
     <article class="card">
       <img class="card__img" src="/karting-vendrell/v2/assets/img/grupo-empresa.webp" alt="Company group on the finishing straight" width="1800" height="1200" loading="lazy">
       <div class="card__body">
         <h3><a class="card__link" href="#teambuilding">Karting team building</a></h3>
-        <p>Karting Team Building combines strategy, communication and adrenaline in a unique challenge. Compete in teams of 3 to 5 drivers in races of 1 to 3 hours, where coordination and speed will be the keys to success. An ideal experience to strengthen unity and teamwork.</p>
+        <p>Karting Team Building combines strategy, communication and adrenaline in a unique challenge.</p>
       </div>
     </article>
   </div>
@@ -185,7 +196,6 @@
       <p class="eyebrow">Kart Rental for Groups</p>
       <h2>Kart Grand Prix</h2>
       <p class="lead">The Grand Prix kart race format is ideal for groups. There are no limitations regarding the number of participants and in all its versions there is training and a final race.</p>
-      <p>The karting timing rounds are included in the Super Grand Prix version where at the end of the competition there are 21 laps of the circuit: 7 training laps, 7 timing laps and 7 racing laps.</p>
       <div class="btns">
         <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/watch?v=m04yBQGaptM" target="_blank" rel="noopener">Carlos Gil and the Circuit</a>
         <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/watch?v=TnI4-FTgkpU" target="_blank" rel="noopener">GoPro Race Video</a>
@@ -208,7 +218,7 @@
         <img class="card__img" src="/karting-vendrell/v2/assets/img/tribuna-gp.webp" alt="Starting grid of a Grand Prix" width="1800" height="1202" loading="lazy">
         <div class="card__body">
           <h3><a class="card__link" href="https://kartingvendrell.com/en/tienda/grand-prix/">Grand Prix</a></h3>
-          <p>The SuperKarts Grand Prix is a 14-lap format with a podium and a trophy for the top 3. You will measure yourself against whoever you want with a minimum of 8 participants.</p>
+          <p>The SuperKarts Grand Prix is a 14-lap format with a podium and a trophy for the top 3.</p>
           <div class="card__foot">
             <span class="price">€50</span>
             <span class="btn btn--primary btn--sm" aria-hidden="true">Book</span>
@@ -219,7 +229,7 @@
         <img class="card__img" src="/karting-vendrell/v2/assets/img/gp-super-gran-premio.webp" alt="Podium at Karting Vendrell" width="900" height="601" loading="lazy">
         <div class="card__body">
           <h3><a class="card__link" href="https://kartingvendrell.com/en/tienda/super-grand-prix/">Super Grand Prix</a></h3>
-          <p>The Super Karts Grand Prix is a 21-lap format with a podium and a trophy for the top 3. You will measure yourself against whoever you want with a minimum of 8 participants.</p>
+          <p>The Super Karts Grand Prix is a 21-lap format with a podium and a trophy for the top 3.</p>
           <div class="card__foot">
             <span class="price">€65</span>
             <span class="btn btn--primary btn--sm" aria-hidden="true">Book</span>
@@ -230,7 +240,7 @@
         <img class="card__img" src="/karting-vendrell/v2/assets/img/alquiler-gtmax.webp" alt="Sodi GTMax 125 kart" width="900" height="562" loading="lazy">
         <div class="card__body">
           <h3><a class="card__link" href="https://kartingvendrell.com/en/tienda/32073/">GTMax 125 Grand Prix</a></h3>
-          <p>The GTMAX 125 SuperKarts Grand Prix is a 14-lap format with a podium and trophy for the top 3. You will compete against whoever you want with a minimum of 8 participants.</p>
+          <p>The GTMAX 125 SuperKarts Grand Prix is a 14-lap format with a podium and trophy for the top 3.</p>
           <div class="card__foot">
             <span class="price">€85</span>
             <span class="btn btn--primary btn--sm" aria-hidden="true">Book</span>
@@ -241,7 +251,7 @@
         <img class="card__img" src="/karting-vendrell/v2/assets/img/gp-super-gtmax-125.webp" alt="GTMax 125 kart on track" width="900" height="601" loading="lazy">
         <div class="card__body">
           <h3><a class="card__link" href="https://kartingvendrell.com/en/tienda/super-grand-prix-gt-max-125/">Super Grand Prix GTMax 125</a></h3>
-          <p>The GTMax 125 Super Grand Prix is a 21-lap format with a podium and trophy for the top 3 finishers. You will compete against whoever you want with a minimum of 8 participants.</p>
+          <p>The GTMax 125 Super Grand Prix is a 21-lap format with a podium and trophy for the top 3 finishers.</p>
           <div class="card__foot">
             <span class="price">€110</span>
             <span class="btn btn--primary btn--sm" aria-hidden="true">Book</span>
@@ -257,8 +267,6 @@
     <p class="eyebrow">Kart rental for groups</p>
     <h2>Kart Endurance Race</h2>
     <p class="lead">The Kart Endurance Race is a type of competition in which at least 10 teams must participate and the number of drivers per team will vary depending on the duration of the endurance race.</p>
-    <p>In addition, catering services, public address system, photographer, awards ceremony and many more are made available.</p>
-    <p>It is an ideal experience for company events, concentrations of motor groups or large groups of friends. Includes paddock, VIP room and electronic timing system.</p>
     <div class="btns">
       <a class="btn btn--ghost btn--sm" href="https://www.youtube.com/watch?v=XioFK-mKBQY" target="_blank" rel="noopener">Vendrell Karting Circuit Video</a>
     </div>
@@ -332,7 +340,6 @@
     <p class="eyebrow">Karting &amp; Paintball</p>
     <h2>Karting Paintball Packs for Groups</h2>
     <p class="lead">We offer complete Karting Paintball packs, for arranged groups, so that you can organize company events, bachelor parties, birthday parties, or why not, a simple gathering of friends willing to spend a very special day.</p>
-    <p>To all these packs you can add the catering to your liking, either with a menu in our bar-restaurant, a barbecue in the area adjacent to the paintball fields or a calçotada (in season), you choose.</p>
   </header>
 
   <div class="cards">
@@ -449,11 +456,7 @@
       <div class="prose">
         <h3>Safe and fun karting for children of all ages</h3>
         <p>At our karting in Barcelona we prioritise safety and fun. We have all kinds of karts depending on age.</p>
-        <p>Parents and children enjoy a day full of adrenaline in a controlled and professional environment.</p>
         <h3>Much more than a birthday party</h3>
-        <p>If you decide to celebrate your son’s or daughter’s birthday at Karting Vendrell, you can choose between several packs and activities, always under the supervision of experienced instructors who guarantee the participants’ safety.</p>
-        <p>As well as the karting tracks, the centre has other services where you can enjoy a snack or a meal to celebrate the birthday and rest after the activity on the karting track.</p>
-        <p>Celebrating a birthday at Karting Vendrell is an excellent option for lovers of speed and adrenaline (after all, we are the benchmark for karting in Barcelona), but also for those looking for a different and exciting plan to celebrate their day.</p>
       </div>
     </div>
   </div>
@@ -469,7 +472,7 @@
       <h2>Discover Team Building with Karting Vendrell!</h2>
       <p class="lead">In Karting Team Building, unity and strategy meet on the track. Form teams of 3 to 5 members and take on racing challenges of 1 to 3 hours. Communication, coordination and speed: the perfect formula to strengthen your team.</p>
       <p>Imagine the thrill of speed and the adrenaline of competition combined with the power of teamwork: that is what our Karting Team Building offers. This service is not just a race, it is a transformative experience for teams looking to push their limits together.</p>
-      <p>Each team, made up of at least three members, takes on an endurance adventure that can last from 1 to 2 hours. Here, strategy and the ability to make quick decisions are vital. From planning driver changes to optimising pit stops, every action counts. And it is not just about speed; constant communication and trust between members are essential to win.</p>
+      <p>Each team, made up of at least three members, takes on an endurance adventure that can last from 1 to 2 hours. Here, strategy and the ability to make quick decisions are vital.</p>
     </div>
   </div>
 
@@ -658,8 +661,8 @@
       <p><a href="https://www.google.com/maps/search/?api=1&query=41.19880,1.52816" target="_blank" rel="noopener">Ctra. N-340, km 1.189<br>43700 El Vendrell</a></p>
       <p>Mon-Fri 10:00–22:00 · Sat-Sun 10:00–23:00</p>
     </div>
-    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html">Groups</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
-    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
+    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Groups</a><a href="/karting-vendrell/v2/en/events.html">Events</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
+    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
     <div><h3>Contact</h3><a href="tel:+34977663776">977 66 37 76</a><a href="mailto:info@kartingvendrell.com">info@kartingvendrell.com</a><a href="https://www.facebook.com/karting.vendrell" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="leg">
@@ -672,6 +675,6 @@
 
 <a class="wa" href="https://wa.me/34682853948?text=Hi%2C%20I%20have%20a%20question%20about%20the%20karting" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4Z"/></svg></a>
 
-<script src="/karting-vendrell/v2/assets/js/main.js?v=1796138757" defer></script>
+<script src="/karting-vendrell/v2/assets/js/main.js?v=1796484113" defer></script>
 </body>
 </html>

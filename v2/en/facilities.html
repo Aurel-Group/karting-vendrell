@@ -31,7 +31,7 @@
 <link rel="preload" href="/karting-vendrell/v2/assets/fonts/titillium-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Las animaciones de entrada solo se arman si hay JS; si main.js no llega a cargar, se desarman. -->
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.KV)document.documentElement.className=''},4000)</script>
-<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796316416">
+<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796486296">
 
 <script type="application/ld+json">
 {
@@ -106,11 +106,13 @@
   <a class="hdr__logo" href="/karting-vendrell/v2/en/" aria-label="Karting Vendrell, Home"><img src="/karting-vendrell/v2/assets/img/logo-karting-vendrell-escudo.webp" width="240" height="320" alt="Karting Vendrell"></a>
   <button id="bur" aria-label="Open menu" data-a="Open menu" data-c="Close menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a>
-    <a href="/karting-vendrell/v2/en/karts-for-groups.html">Groups</a>
-    <a href="/karting-vendrell/v2/en/paintball.html">Paintball</a>
-    <a href="/karting-vendrell/v2/en/facilities.html" class="is-active" aria-current="page">Facilities</a>
-    <a href="/karting-vendrell/v2/en/contact.html">Contact</a>
+    <div class="nv"><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Kart rental"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/kart-rental.html#karts">Our karts</a><a href="/karting-vendrell/v2/en/kart-rental.html#prices">Prices</a><a href="/karting-vendrell/v2/en/kart-rental.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Groups</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Groups"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Prices</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#teambuilding">Team Building</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#endurance">Endurance race</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#grand-prix">Grand Prix</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#packs">Karting + Paintball packs</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/events.html">Events</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Events"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/events.html#calendar">2027 Calendar</a><a href="/karting-vendrell/v2/en/events.html#sprint">SWS Sprint</a><a href="/karting-vendrell/v2/en/events.html#endurance">SWS Endurance</a><a href="/karting-vendrell/v2/en/events.html#highlights">The big ones</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Paintball"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/paintball.html#booking">Book a field</a><a href="/karting-vendrell/v2/en/paintball.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/facilities.html" class="is-active" aria-current="page">Facilities</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Facilities"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/facilities.html#circuit">Circuit</a><a href="/karting-vendrell/v2/en/facilities.html#kids">Kids’ track</a><a href="/karting-vendrell/v2/en/facilities.html#catering">Bar, restaurant & BBQ</a><a href="/karting-vendrell/v2/en/facilities.html#paddocks">Paddocks & pits</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Sportkart"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/sportkart.html#products">What you can buy</a><a href="/karting-vendrell/v2/en/sportkart.html#brands">Brands</a><a href="/karting-vendrell/v2/en/sportkart.html#shop">The shop</a><a href="https://sportkart.es/" target="_blank" rel="noopener">sportkart.es ↗</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/contact.html">Contact</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Contact"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/contact.html#form">Contact form</a><a href="/karting-vendrell/v2/en/contact.html#address">Address & hours</a><a href="/karting-vendrell/v2/en/contact.html#directions">How to get here</a></div></div>
     <span class="langs" role="group" aria-label="Language"><a href="/karting-vendrell/v2/instalaciones.html" lang="es" hreflang="es">ES</a><a href="/karting-vendrell/v2/en/facilities.html" lang="en" hreflang="en" aria-current="true">EN</a></span>
     <a class="bt" href="https://kartingvendrell.com/tienda/">Book <i>→</i></a>
     <a class="bt o2" href="/karting-vendrell/v2/en/contact.html">Contact</a>
@@ -142,8 +144,6 @@
     <div>
       <div class="prose">
       <p>If karts are your thing, at Karting Vendrell you will find a circuit with starting grid, timing, podium, paddock and public address system.</p>
-      <p>The paintball fields are specially themed with military camouflage elements, drums, a van, a truck and a cannon.</p>
-      <p>The recreation areas are located in the paintball fields and on a terrace next to the bar overlooking the main karting track.</p>
       </div>
       <div class="btns">
         <a class="btn btn--primary" href="/karting-vendrell/v2/en/paintball.html">Paintball Barcelona with Laser Tag battlefields</a>
@@ -165,11 +165,8 @@
       </div>
       <div>
         <div class="prose">
-        <p>Karting Vendrell is among the best kart circuits on the European circuit. The karting track has 1,360 meters where there is no lack of starting grid, time trials, podium, paddocks and even an infirmary. It is no coincidence that great tournaments are held there and it is one of the most historic circuits in Spain.</p>
-        <p>Greats of the motor world opt for Karting Vendrell. Pedro de la Rosa, Fernando Alonso, Jaume Alguersuari, Carlos Sainz, Carlos Sainz Junior and many others have been with us. Our special bond with Pedro de la Rosa led to putting his name on one of our curves.</p>
+        <p>Karting Vendrell is among the best kart circuits on the European circuit. The karting track has 1,360 meters where there is no lack of starting grid, time trials, podium, paddocks and even an infirmary.</p>
         <h3>Karting track with 1,310 meters in length</h3>
-        <p>A good kart circuit, an environment where the spirit of the motor world is breathed and a family tradition in its management have made it possible for it to be the headquarters of Carlos Gil, Kart World Champion.</p>
-        <p>The facilities are advanced and prepared for kart competition but also for individuals, families, groups of friends or events of all kinds, since paintball and catering make an unbeatable stay possible.</p>
         </div>
         <div class="btns">
           <a class="btn btn--primary" href="/karting-vendrell/v2/en/kart-rental.html">Individual rental</a>
@@ -215,7 +212,7 @@
       </div>
       <div class="info__item">
         <h3>The best kart circuit in Europe</h3>
-        <p class="muted">Located in Catalonia, a short 35-minute drive from Barcelona, Karting Vendrell stands out as one of the most prestigious kart circuits in all of Europe. Its modern and safe track, with well-kept surfaces and strategically placed protective barriers, gives drivers a safe racing experience full of adrenaline.</p>
+        <p class="muted">Located in Catalonia, a short 35-minute drive from Barcelona, Karting Vendrell stands out as one of the most prestigious kart circuits in all of Europe.</p>
       </div>
       <div class="info__item">
         <h3>An activity to enjoy with family or friends</h3>
@@ -236,9 +233,7 @@
       <p class="eyebrow">Kids’ track</p>
       <h2>Kids’ track in Barcelona</h2>
       <p>The Children’s Kart is one of the elements that complete what Karting Vendrell has to offer. A first contact with a kart for children, watched by adults, where they will enjoy four wheels in a safe environment.</p>
-      <p>A day when boys and girls, together with their parents, will enjoy the Karting Vendrell activity centre. Bar restaurant, children’s kart track and, for the bolder ones, <a href="https://kartingvendrell.com/en/tienda/location-de-kart-pour-enfants/">kart rental</a> and paintball.</p>
       <h3>Karts for children 35 minutes from Barcelona</h3>
-      <p>The Karting Vendrell kids’ track is a perfect place for children to experience the thrill and fun of speed in a safe and controlled setting. Located 35 km from Barcelona, this kids’ track is the benchmark in Catalonia.</p>
       </div>
       <div class="btns">
         <a class="btn btn--primary" href="https://kartingvendrell.com/en/tienda/location-de-kart-pour-enfants/">Children’s Kart Rental</a>
@@ -299,7 +294,6 @@
         <p class="eyebrow">Bar Restaurant and Catering</p>
         <h2>Catering &amp; Bar Restaurant</h2>
         <p>The Bar is a meeting point where you can relax a bit and a place where you can appreciate the history of Karting Vendrell. Full of photographs that take us on a journey through history and with direct views of the main circuit in the bar-restaurant you can eat, have a drink or celebrate your birthday.</p>
-        <p>Catering, barbecues and calçotadas are an extra plus for your day at Karting Vendrell. Groups of friends, companies and entities organize events where they opt for food, paintball and/or karting, spending an unforgettable day.</p>
         </div>
         <div class="btns">
           <a class="btn btn--primary" href="https://kartingvendrell.com/en/tienda/plan-group-activities/">Plan group activities</a>
@@ -332,10 +326,7 @@
         <p class="eyebrow">Paddocks</p>
         <h2>Competition Facilities</h2>
         <p>Karting Vendrell’s mission is to enrich the experience behind the wheel of a kart by bringing in elements of high-level competition. First contact with a kart, training for young people and adults, friendly competitions, professional competitions, as well as workshops and a spare parts store.</p>
-        <p>To achieve this we have one of the best go-kart tracks on the European circuit, paddocks, starting grid, timing, professional drivers and other leisure accessories that make the stay more than comfortable.</p>
         <h3>Podium, paddock, pits and medical room</h3>
-        <p>Since 1973 hosting competitions of all kinds where we have had the presence of the best in the motor world: Fernando Alonso, De la Rosa, Marc Gené, Carlos Sainz or Jaime Alguersuari are an example of this.</p>
-        <p>We make it possible thanks to the homologated Kart Circuit with paddocks, time trials and everything necessary to carry out level competitions. And also additional elements such as workshops, the spare parts store or extra leisure services (catering, barbecue, paintball,…).</p>
       </div>
     </div>
   </div>
@@ -385,8 +376,8 @@
       <p><a href="https://www.google.com/maps/search/?api=1&query=41.19880,1.52816" target="_blank" rel="noopener">Ctra. N-340, km 1.189<br>43700 El Vendrell</a></p>
       <p>Mon-Fri 10:00–22:00 · Sat-Sun 10:00–23:00</p>
     </div>
-    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html">Groups</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
-    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
+    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Groups</a><a href="/karting-vendrell/v2/en/events.html">Events</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
+    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
     <div><h3>Contact</h3><a href="tel:+34977663776">977 66 37 76</a><a href="mailto:info@kartingvendrell.com">info@kartingvendrell.com</a><a href="https://www.facebook.com/karting.vendrell" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="leg">
@@ -399,6 +390,6 @@
 
 <a class="wa" href="https://wa.me/34682853948?text=Hi%2C%20I%20have%20a%20question%20about%20the%20karting" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4Z"/></svg></a>
 
-<script src="/karting-vendrell/v2/assets/js/main.js?v=1796138757" defer></script>
+<script src="/karting-vendrell/v2/assets/js/main.js?v=1796484113" defer></script>
 </body>
 </html>

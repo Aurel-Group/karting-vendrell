@@ -31,7 +31,7 @@
 <link rel="preload" href="/karting-vendrell/v2/assets/fonts/titillium-400.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Las animaciones de entrada solo se arman si hay JS; si main.js no llega a cargar, se desarman. -->
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.KV)document.documentElement.className=''},4000)</script>
-<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796316416">
+<link rel="stylesheet" href="/karting-vendrell/v2/assets/css/styles.css?v=1796486296">
 
 <script type="application/ld+json">
 {
@@ -106,11 +106,13 @@
   <a class="hdr__logo" href="/karting-vendrell/v2/en/" aria-label="Karting Vendrell, Home"><img src="/karting-vendrell/v2/assets/img/logo-karting-vendrell-escudo.webp" width="240" height="320" alt="Karting Vendrell"></a>
   <button id="bur" aria-label="Open menu" data-a="Open menu" data-c="Close menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   <nav class="nav" id="nav" aria-label="Principal">
-    <a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a>
-    <a href="/karting-vendrell/v2/en/karts-for-groups.html">Groups</a>
-    <a href="/karting-vendrell/v2/en/paintball.html">Paintball</a>
-    <a href="/karting-vendrell/v2/en/facilities.html">Facilities</a>
-    <a href="/karting-vendrell/v2/en/contact.html">Contact</a>
+    <div class="nv"><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Kart rental"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/kart-rental.html#karts">Our karts</a><a href="/karting-vendrell/v2/en/kart-rental.html#prices">Prices</a><a href="/karting-vendrell/v2/en/kart-rental.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Groups</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Groups"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Prices</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#teambuilding">Team Building</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#endurance">Endurance race</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#grand-prix">Grand Prix</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#packs">Karting + Paintball packs</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/events.html">Events</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Events"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/events.html#calendar">2027 Calendar</a><a href="/karting-vendrell/v2/en/events.html#sprint">SWS Sprint</a><a href="/karting-vendrell/v2/en/events.html#endurance">SWS Endurance</a><a href="/karting-vendrell/v2/en/events.html#highlights">The big ones</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Paintball"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/paintball.html#booking">Book a field</a><a href="/karting-vendrell/v2/en/paintball.html#faq">FAQ</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Facilities"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/facilities.html#circuit">Circuit</a><a href="/karting-vendrell/v2/en/facilities.html#kids">Kids’ track</a><a href="/karting-vendrell/v2/en/facilities.html#catering">Bar, restaurant & BBQ</a><a href="/karting-vendrell/v2/en/facilities.html#paddocks">Paddocks & pits</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Sportkart"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/sportkart.html#products">What you can buy</a><a href="/karting-vendrell/v2/en/sportkart.html#brands">Brands</a><a href="/karting-vendrell/v2/en/sportkart.html#shop">The shop</a><a href="https://sportkart.es/" target="_blank" rel="noopener">sportkart.es ↗</a></div></div>
+    <div class="nv"><a href="/karting-vendrell/v2/en/contact.html">Contact</a><button class="nv__t" type="button" aria-expanded="false" aria-label="Show sections: Contact"></button><div class="nv__s"><a href="/karting-vendrell/v2/en/contact.html#form">Contact form</a><a href="/karting-vendrell/v2/en/contact.html#address">Address & hours</a><a href="/karting-vendrell/v2/en/contact.html#directions">How to get here</a></div></div>
     <span class="langs" role="group" aria-label="Language"><a href="/karting-vendrell/v2/" lang="es" hreflang="es">ES</a><a href="/karting-vendrell/v2/en/" lang="en" hreflang="en" aria-current="true">EN</a></span>
     <a class="bt" href="https://kartingvendrell.com/tienda/">Book <i>→</i></a>
     <a class="bt o2" href="/karting-vendrell/v2/en/contact.html">Contact</a>
@@ -196,8 +198,9 @@
     <div class="cal__c cal__c--sp"><div class="cal__hd"><h3><img class="cal__logo" src="/karting-vendrell/v2/assets/img/sws-logo.svg" alt="SWS" width="278" height="50"><span>Sprint</span></h3><p class="cal__s">5 rounds · Championship</p></div><ol><li><span class="cal__n">1</span><div><time>10 January <small>2027</small></time><span class="cal__d">Sunday</span></div></li><li><span class="cal__n">2</span><div><time>7 March <small>2027</small></time><span class="cal__d">Sunday</span></div></li><li><span class="cal__n">3</span><div><time>2 May <small>2027</small></time><span class="cal__d">Sunday</span></div></li><li><span class="cal__n">4</span><div><time>22 August <small>2027</small></time><span class="cal__d">Sunday</span></div></li><li><span class="cal__n">5</span><div><time>10 October <small>2027</small></time><span class="cal__d">Sunday</span></div></li></ol></div>
     <div class="cal__c cal__c--rs"><div class="cal__hd"><h3><img class="cal__logo" src="/karting-vendrell/v2/assets/img/sws-logo.svg" alt="SWS" width="278" height="50"><span>Endurance</span></h3><p class="cal__s">6 rounds · Championship</p></div><ol><li><span class="cal__n">1</span><div><time>19 December <small>2026</small></time><span class="cal__d">Saturday</span></div><b class="cal__h">4H</b></li><li><span class="cal__n">2</span><div><time>13 February <small>2027</small></time><span class="cal__d">Saturday</span></div><b class="cal__h">2H</b></li><li><span class="cal__n">3</span><div><time>11 April <small>2027</small></time><span class="cal__d">Sunday</span></div><b class="cal__h">3H</b></li><li class="cal__top"><span class="cal__n">4</span><div><time>29 May <small>2027</small></time><span class="cal__d">Saturday</span><span class="cal__x">Zuera International Circuit</span></div><b class="cal__h">25H</b></li><li><span class="cal__n">5</span><div><time>25 June <small>2027</small></time><span class="cal__d">Friday</span></div><b class="cal__h">2H</b></li><li class="cal__top"><span class="cal__n">6</span><div><time>18 September <small>2027</small></time><span class="cal__d">Saturday</span><span class="cal__x">The crown jewel</span></div><b class="cal__h">14H</b></li></ol></div>
   </div>
+  <div class="acc cal__acc rv"><a class="bt o" href="/karting-vendrell/v2/en/events.html">See all events <i>→</i></a></div>
   <div class="skt rv">
-    <a class="skt__c skt__shop" href="https://sportkart.es/" target="_blank" rel="noopener"><p class="skt__tag">Racing shop</p><h3 class="wd">Sportkart</h3><p>New and used karts (CRG, Tillotson), Rotax, IAME, Vortex and TM engines, spare parts, tyres and driver gear. Everything you need to race.</p><span class="skt__go">Go to sportkart.es <i>↗</i></span></a>
+    <a class="skt__c skt__shop" href="/karting-vendrell/v2/en/sportkart.html"><p class="skt__tag">Racing shop</p><h3 class="wd">Sportkart</h3><p>New and used karts (CRG, Tillotson), Rotax, IAME, Vortex and TM engines, spare parts, tyres and driver gear. Everything you need to race.</p><span class="skt__go">See the shop <i>→</i></span></a>
   </div>
 </div></section>
 
@@ -227,8 +230,8 @@
       <p><a href="https://www.google.com/maps/search/?api=1&query=41.19880,1.52816" target="_blank" rel="noopener">Ctra. N-340, km 1.189<br>43700 El Vendrell</a></p>
       <p>Mon-Fri 10:00–22:00 · Sat-Sun 10:00–23:00</p>
     </div>
-    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html">Groups</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
-    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
+    <nav aria-label="Karting"><h3>Karting</h3><a href="/karting-vendrell/v2/en/kart-rental.html">Kart rental</a><a href="/karting-vendrell/v2/en/karts-for-groups.html#prices">Groups</a><a href="/karting-vendrell/v2/en/events.html">Events</a><a href="/karting-vendrell/v2/en/paintball.html">Paintball</a></nav>
+    <nav aria-label="Circuit"><h3>Circuit</h3><a href="/karting-vendrell/v2/en/facilities.html">Facilities</a><a href="/karting-vendrell/v2/en/sportkart.html">Sportkart</a><a href="/karting-vendrell/v2/en/contact.html">Contact</a></nav>
     <div><h3>Contact</h3><a href="tel:+34977663776">977 66 37 76</a><a href="mailto:info@kartingvendrell.com">info@kartingvendrell.com</a><a href="https://www.facebook.com/karting.vendrell" target="_blank" rel="noopener">Facebook</a></div>
   </div>
   <div class="leg">
@@ -241,6 +244,6 @@
 
 <a class="wa" href="https://wa.me/34682853948?text=Hi%2C%20I%20have%20a%20question%20about%20the%20karting" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.5-.4Z"/></svg></a>
 
-<script src="/karting-vendrell/v2/assets/js/main.js?v=1796138757" defer></script>
+<script src="/karting-vendrell/v2/assets/js/main.js?v=1796484113" defer></script>
 </body>
 </html>

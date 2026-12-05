@@ -13,6 +13,7 @@
  }
  bur.onclick = function () { menu(!hdr.classList.contains('mn')); };
  $('nav').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+ document.querySelectorAll('.nv__t').forEach(function (b) { b.onclick = function () { b.setAttribute('aria-expanded', b.parentNode.classList.toggle('ab')); }; });
  addEventListener('keydown', function (e) { if (e.key === 'Escape' && hdr.classList.contains('mn')) { menu(false); bur.focus(); } });
  matchMedia('(min-width:1241px)').addEventListener('change', function (e) { if (e.matches) menu(false); });
 
@@ -55,31 +56,6 @@
   $('vd').textContent = fs[i].dataset.d; $('vb').href = fs[i].href;
  }
  fs.forEach(function (f, i) { f.onmouseenter = f.onfocus = function () { ficha(i); }; });
-
- /* Plano vectorial: al pulsar una curva la cámara se acerca; otra vez (o «Ver todo») vuelve al circuito entero. */
- var cam = $('cam');
- if (cam) {
-  fetch('/karting-vendrell/v2/assets/img/plano.svg').then(function (r) { return r.text(); }).then(function (t) {
-   var d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement, v = $('vec');
-   [].slice.call(d.childNodes).forEach(function (n) { v.appendChild(document.importNode(n, true)); });
-   $('ras').remove();
-  }).catch(function () {});
-  var cbs = document.querySelectorAll('#cur button'), tod = $('tod'), cc = { x: 1400, y: 1050, z: 1 }, ct = cc, craf = 0;
-  var cpinta = function () {
-   craf = 0; var k = quieto ? 1 : .13;
-   cc = { x: cc.x + (ct.x - cc.x) * k, y: cc.y + (ct.y - cc.y) * k, z: cc.z + (ct.z - cc.z) * k };
-   var vw = 2800 / cc.z, vh = 2100 / cc.z, vx = Math.max(0, Math.min(2800 - vw, cc.x - vw / 2)), vy = Math.max(0, Math.min(2100 - vh, cc.y - vh / 2));
-   cam.setAttribute('viewBox', vx.toFixed(1) + ' ' + vy.toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
-   if (Math.abs(ct.x - cc.x) + Math.abs(ct.y - cc.y) > .5 || Math.abs(ct.z - cc.z) > .002) craf = requestAnimationFrame(cpinta);
-  };
-  var cver = function (b) {
-   cbs.forEach(function (x) { x.classList.toggle('on', x === b); }); tod.classList.toggle('on', !!b);
-   if (b) { var p = b.dataset.p.split(','); ct = { x: +p[0] + (1400 - p[0]) * .2, y: +p[1] + (1050 - p[1]) * .2, z: 2.3 }; } else ct = { x: 1400, y: 1050, z: 1 };
-   if (!craf) craf = requestAnimationFrame(cpinta);
-  };
-  cbs.forEach(function (b) { b.onclick = function () { cver(b.classList.contains('on') ? null : b); }; });
-  tod.onclick = function () { cver(null); };
- }
 
  /* Las secciones entran al llegar. */
  var rv = document.querySelectorAll('.rv');
